@@ -33,9 +33,15 @@ http {
     keepalive_timeout 5;
     root /dev/null;
 
+    # Logins are checked by the Supervisor: over its Unix socket where it
+    # provides one, and over TCP with the token otherwise.
     location /authentication {
+      {{- if env "SUPERVISOR_SOCKET" }}
+      proxy_pass              http://unix:{{ env "SUPERVISOR_SOCKET" }}:/auth;
+      {{- else }}
       proxy_set_header        X-Supervisor-Token "{{ env "SUPERVISOR_TOKEN" }}";
       proxy_pass              http://supervisor/auth;
+      {{- end }}
     }
 
     location = /superuser {
