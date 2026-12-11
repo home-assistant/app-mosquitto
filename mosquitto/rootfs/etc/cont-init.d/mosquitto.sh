@@ -93,6 +93,7 @@ bashio::var.json \
   log_dest "^${log_dest}" \
   log_type "^${log_type}" \
   require_certificate "^$(bashio::config 'require_certificate')" \
+  use_identity_as_username "^$(bashio::config 'use_identity_as_username')" \
   ssl "^${ssl}" \
   debug "^$(bashio::config 'debug')" \
   | tempio \

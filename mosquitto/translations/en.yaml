@@ -24,6 +24,12 @@ configuration:
     description: >-
       If enabled client will need to provide its own certificate on top of
       username/password. 'cafile' must be set.
+  use_identity_as_username:
+    name: Use Certificate as Login
+    description: >-
+      Only with 'require_certificate'. On the SSL ports (8883/8884) the
+      client certificate's Common Name is used as the username and no
+      password is needed. For devices that cannot send username/password.
   certfile:
     name: Certificate File
     description: >-

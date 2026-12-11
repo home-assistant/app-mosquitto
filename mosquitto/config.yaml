@@ -19,6 +19,7 @@ options:
   log_dest: []
   log_type: []
   require_certificate: false
+  use_identity_as_username: false
   certfile: fullchain.pem
   keyfile: privkey.pem
   customize:
@@ -39,6 +40,7 @@ schema:
   log_type:
     - list(none|debug|error|warning|notice|information|subscribe|unsubscribe|websockets|all)?
   require_certificate: bool
+  use_identity_as_username: bool?
   certfile: str
   cafile: str?
   keyfile: str
