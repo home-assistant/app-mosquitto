@@ -82,10 +82,14 @@ fi
 unix_socket_path="/share/$(hostname)/mosquitto.sock"
 if bashio::config.true 'unix_socket'; then
   mkdir -p "$(dirname "${unix_socket_path}")"
-  rm -f "${unix_socket_path}"
+  if [[ -S "${unix_socket_path}" ]]; then
+    rm -f "${unix_socket_path}"
+  fi
   bashio::log.info "Unix socket enabled: ${unix_socket_path}"
 else
-  rm -f "${unix_socket_path}"
+  if [[ -S "${unix_socket_path}" ]]; then
+    rm -f "${unix_socket_path}"
+  fi
   rmdir "$(dirname "${unix_socket_path}")" 2> /dev/null || true
 fi
 
