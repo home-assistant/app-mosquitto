@@ -156,9 +156,11 @@ If set to `true`, Mosquitto also listens on a unix domain socket, in addition to
 
 The path is the same as seen from Home Assistant Core, so a client running there can connect without using the network. Connections over the socket use the same authentication as the network ports. TLS and WebSocket do not apply to the socket. The socket is owned by `root` and only accessible to `root`, so the client must run as `root` to connect.
 
-The folder and the socket are removed again when the option is disabled. Default value: `false`
+When the option is disabled, the socket is removed again, together with its folder if that is empty. Default value: `false`
 
 The app needs write access to the shared folder (`share:rw`) to create the socket. This applies to all installations, also when the option is disabled.
+
+A unix socket has no server authentication, so every app with write access to `/share` can replace the socket and capture the credentials of a client that connects through it. Only enable `unix_socket` if all apps with write access to the shared folder are trusted.
 
 When `unix_socket` is enabled, the discovery information that is sent to Home Assistant also contains the socket path in the `socket` field.
 

@@ -89,8 +89,8 @@ if bashio::config.true 'unix_socket'; then
 else
   if [[ -S "${unix_socket_path}" ]]; then
     rm -f "${unix_socket_path}"
+    rmdir "$(dirname "${unix_socket_path}")" 2> /dev/null || true
   fi
-  rmdir "$(dirname "${unix_socket_path}")" 2> /dev/null || true
 fi
 
 # Get log options as raw JSON types for tempio
