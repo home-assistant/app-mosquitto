@@ -9,6 +9,8 @@ readonly SYSTEM_USER="/data/system_user.json"
 declare config
 declare discovery_password
 declare service_password
+declare unix_socket_path
+declare unix_socket_ready
 
 # Wait for mosquitto to start before continuing
 bashio::net.wait_for 1883
@@ -26,6 +28,28 @@ config=$(bashio::var.json \
     username "homeassistant" \
     password "${discovery_password}" \
 )
+
+# Advertise the unix socket to Home Assistant when it is enabled.
+# Mosquitto opens the unix listener after the TCP listeners, so wait (with a
+# timeout) until the socket exists. A stale socket from a previous run is
+# removed by cont-init.d/mosquitto.sh before mosquitto starts.
+if bashio::config.true 'unix_socket'; then
+    unix_socket_path="/share/$(hostname)/mosquitto.sock"
+    unix_socket_ready=false
+    for ((i = 0; i < 50; i++)); do
+        if [[ -S "${unix_socket_path}" ]]; then
+            unix_socket_ready=true
+            break
+        fi
+        sleep 0.2
+    done
+    if [[ "${unix_socket_ready}" == "true" ]]; then
+        config=$(jq -c --arg socket "${unix_socket_path}" \
+            '. + {socket: $socket}' <<<"${config}")
+    else
+        bashio::log.warning "Unix socket ${unix_socket_path} not available, not advertising it."
+    fi
+fi
 
 # Send discovery info
 if bashio::discovery "mqtt" "${config}" > /dev/null; then

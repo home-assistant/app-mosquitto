@@ -13,7 +13,7 @@ discovery:
 image: ghcr.io/home-assistant/app-mosquitto
 map:
   - ssl
-  - share
+  - share:rw
 options:
   logins: []
   log_dest: []
@@ -24,6 +24,7 @@ options:
   customize:
     active: false
     folder: mosquitto
+  unix_socket: false
 ports:
   1883/tcp: 1883
   1884/tcp: 1884
@@ -45,6 +46,7 @@ schema:
   customize:
     active: bool
     folder: str
+  unix_socket: bool
   debug: bool?
 services:
   - mqtt:provide
