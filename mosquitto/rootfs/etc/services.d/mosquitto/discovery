@@ -27,6 +27,12 @@ config=$(bashio::var.json \
     password "${discovery_password}" \
 )
 
+# Advertise the unix socket to Home Assistant when it is enabled
+if bashio::config.true 'unix_socket'; then
+    config=$(jq -c --arg socket "/share/$(hostname)/mosquitto.sock" \
+        '. + {socket: $socket}' <<<"${config}")
+fi
+
 # Send discovery info
 if bashio::discovery "mqtt" "${config}" > /dev/null; then
     bashio::log.info "Successfully send discovery information to Home Assistant."

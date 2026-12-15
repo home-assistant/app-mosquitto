@@ -44,6 +44,13 @@ configuration:
     name: Customize
     description: >-
       See the Documentation tab for more information about these options.
+  unix_socket:
+    name: Unix socket
+    description: >-
+      Also listen on a unix socket in the shared `/share` folder:
+      `/share/core-mosquitto/mosquitto.sock`. The path is the same as seen from
+      Home Assistant Core. Authentication is the same as for the other
+      listeners.
   debug:
     name: Debug
     description: >-

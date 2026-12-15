@@ -44,6 +44,7 @@ customize:
 certfile: fullchain.pem
 keyfile: privkey.pem
 require_certificate: false
+unix_socket: false
 ```
 
 ### Option: `logins` (optional)
@@ -144,6 +145,20 @@ If set to `true`:
 - Client is **required** to provide its own certificate to connect, username/password is _not_ enough
 - A certificate authority (CA) must be provided: `cafile` option
 - The client certificate must be signed by the CA provided (`cafile`)
+
+### Option: `unix_socket`
+
+If set to `true`, Mosquitto also listens on a unix domain socket, in addition to the network ports. The socket is created in the shared `/share` folder, in a folder named after the app:
+
+```text
+/share/core-mosquitto/mosquitto.sock
+```
+
+The path is the same as seen from Home Assistant Core, so a client running there can connect without using the network. Connections over the socket use the same authentication as the network ports. TLS and WebSocket do not apply to the socket.
+
+The folder and the socket are removed again when the option is disabled. Default value: `false`
+
+When `unix_socket` is enabled, the discovery information that is sent to Home Assistant also contains the socket path in the `socket` field.
 
 ### Option: `debug`
 
