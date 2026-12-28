@@ -82,14 +82,14 @@ fi
 unix_socket_path="/share/$(hostname)/mosquitto.sock"
 if bashio::config.true 'unix_socket'; then
   mkdir -p "$(dirname "${unix_socket_path}")"
-  if [[ -S "${unix_socket_path}" ]]; then
-    rm -f "${unix_socket_path}"
+  if [[ ! -S "${unix_socket_path}" && ( -e "${unix_socket_path}" || -L "${unix_socket_path}" ) ]]; then
+    bashio::log.error "Refusing to overwrite non-socket path: ${unix_socket_path}"
+    exit 1
   fi
   bashio::log.info "Unix socket enabled: ${unix_socket_path}"
-else
-  if [[ -S "${unix_socket_path}" ]]; then
-    rm -f "${unix_socket_path}"
-  fi
+fi
+if [[ -S "${unix_socket_path}" ]]; then
+  rm -f "${unix_socket_path}"
 fi
 
 # Get log options as raw JSON types for tempio
