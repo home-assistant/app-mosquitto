@@ -46,7 +46,7 @@ schema:
   customize:
     active: bool
     folder: str
-  unix_socket: bool
+  unix_socket: bool?
   debug: bool?
 services:
   - mqtt:provide
