@@ -145,6 +145,16 @@ If set to `true`:
 - A certificate authority (CA) must be provided: `cafile` option
 - The client certificate must be signed by the CA provided (`cafile`)
 
+### Option: `use_identity_as_username` (optional)
+
+Only used together with `require_certificate: true`. On the encrypted ports
+(`8883`, `8884`) the Common Name (CN) of the client certificate is used as the
+username, and no username/password is required. This is for devices that can
+authenticate with a client certificate only (e.g. GPS trackers using "AWS IoT"
+style MQTT). The unencrypted ports are not affected.
+
+ACLs apply to that username like for any other user.
+
 ### Option: `debug`
 
 If set to `true` turns on debug logging for mosquitto and its auth plugin. This an help when tracking down an issue however running with this long term is not recommended as sensitive information will be logged.

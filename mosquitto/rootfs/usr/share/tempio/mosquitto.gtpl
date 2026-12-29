@@ -76,6 +76,9 @@ cafile {{ .certfile }}
 certfile {{ .certfile }}
 keyfile {{ .keyfile }}
 require_certificate {{ .require_certificate }}
+{{ if and .require_certificate .use_identity_as_username }}
+use_identity_as_username true
+{{ end }}
 
 listener 8884
 protocol websockets
@@ -87,5 +90,8 @@ cafile {{ .certfile }}
 certfile {{ .certfile }}
 keyfile {{ .keyfile }}
 require_certificate {{ .require_certificate }}
+{{ if and .require_certificate .use_identity_as_username }}
+use_identity_as_username true
+{{ end }}
 
 {{ end }}
