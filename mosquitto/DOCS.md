@@ -44,7 +44,6 @@ customize:
 certfile: fullchain.pem
 keyfile: privkey.pem
 require_certificate: false
-unix_socket: false
 ```
 
 ### Option: `logins` (optional)
@@ -146,7 +145,7 @@ If set to `true`:
 - A certificate authority (CA) must be provided: `cafile` option
 - The client certificate must be signed by the CA provided (`cafile`)
 
-### Option: `unix_socket`
+### Option: `unix_socket` (optional)
 
 If set to `true`, Mosquitto also listens on a unix domain socket, in addition to the network ports. The socket is created in the shared `/share` folder, in a folder named after the app:
 

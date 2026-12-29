@@ -24,7 +24,6 @@ options:
   customize:
     active: false
     folder: mosquitto
-  unix_socket: false
 ports:
   1883/tcp: 1883
   1884/tcp: 1884
