@@ -145,6 +145,28 @@ If set to `true`:
 - A certificate authority (CA) must be provided: `cafile` option
 - The client certificate must be signed by the CA provided (`cafile`)
 
+### Option: `unix_socket` (optional)
+
+This option is not part of the default configuration. To see it on the **Configuration** tab, turn on **Show unused optional configuration options**.
+
+If set to `true`, Mosquitto also listens on a unix domain socket, in addition to the network ports. The socket is created in the shared `/share` folder, in a folder named after the app:
+
+```text
+/share/core-mosquitto/mosquitto.sock
+```
+
+The path is the same as seen from Home Assistant Core, so a client running there can connect without using the network. Connections over the socket use the same authentication as the network ports. TLS and WebSocket do not apply to the socket. The socket is owned by `root` and only accessible to `root`, so the client must run as `root` to connect.
+
+When the option is disabled, the socket is removed again. The folder is left in place. Default value: `false`
+
+If something other than a socket already exists at the socket path, the app does not start and logs an error. Remove it or disable the option.
+
+The app needs write access to the shared folder (`share:rw`) to create the socket. This applies to all installations, also when the option is disabled.
+
+A unix socket has no server authentication, so every app with write access to `/share` can replace the socket and capture the credentials of a client that connects through it. Only enable `unix_socket` if all apps with write access to the shared folder are trusted.
+
+When `unix_socket` is enabled, the discovery information that is sent to Home Assistant also contains the socket path in the `socket` field.
+
 ### Option: `debug`
 
 If set to `true` turns on debug logging for mosquitto and its auth plugin. This an help when tracking down an issue however running with this long term is not recommended as sensitive information will be logged.

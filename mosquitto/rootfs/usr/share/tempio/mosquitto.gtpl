@@ -63,6 +63,11 @@ protocol mqtt
 listener 1884
 protocol websockets
 
+{{ if .unix_socket }}
+listener 0 {{ .unix_socket_path }}
+protocol mqtt
+{{ end }}
+
 {{ if .ssl }}
 
 # Follow SSL listener if a certificate exists
