@@ -147,6 +147,8 @@ If set to `true`:
 
 ### Option: `unix_socket` (optional)
 
+This option is not part of the default configuration. To see it on the **Configuration** tab, turn on **Show unused optional configuration options**.
+
 If set to `true`, Mosquitto also listens on a unix domain socket, in addition to the network ports. The socket is created in the shared `/share` folder, in a folder named after the app:
 
 ```text
