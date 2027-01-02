@@ -1,0 +1,57 @@
+---
+configuration:
+  logins:
+    name: Korisnički nalozi
+    description: >-
+      Lista lokalnih korisnika koji će biti napravljeni sa korisničkim imenom i
+      lozinkom. Ovo nije obavezno, jer možete da koristite i Home Assistant
+      korisnike, bez ikakvog podešavanja. Možete da navedete i
+      `password_pre_hashed: true` da biste koristili unapred heširanu lozinku
+      iz rezultata komande `pw` (koja se nalazi unutar kontejnera).
+  log_dest:
+    name: Odredišta evidencije
+    description: >-
+      Opciona lista odredišta za Mosquitto evidenciju. Dozvoljene vrednosti su
+      `none`, `stdout`, `stderr` i `topic`. Ako je prazno, podrazumeva se
+      `stdout`.
+  log_type:
+    name: Vrste evidencije
+    description: >-
+      Opciona lista vrsta Mosquitto evidencije. Ako je prazno, podrazumevaju se
+      `error`, `warning`, `notice` i `information`. Kada je omogućeno
+      otklanjanje grešaka, ovo se zanemaruje i podrazumeva se `all`.
+  require_certificate:
+    name: Zahtevaj klijentski sertifikat
+    description: >-
+      Ako je omogućeno, klijent pored korisničkog imena i lozinke mora da
+      dostavi i sopstveni sertifikat. Opcija 'cafile' mora biti podešena.
+  certfile:
+    name: Datoteka sertifikata
+    description: >-
+      Datoteka koja sadrži sertifikat, uključujući njegov lanac. Smestite ovu
+      datoteku u Home Assistant fasciklu `ssl`.
+  cafile:
+    name: CA datoteka
+    description: >-
+      Datoteka koja sadrži korenski sertifikat kojim je potpisan klijentski
+      sertifikat (koristi se samo ako je omogućeno 'require_certificate').
+      Smestite ovu datoteku u Home Assistant fasciklu `ssl`.
+  keyfile:
+    name: Datoteka privatnog ključa
+    description: >-
+      Datoteka koja sadrži privatni ključ. Smestite ovu datoteku u Home
+      Assistant fasciklu `ssl`.
+  customize:
+    name: Prilagođavanje
+    description: >-
+      Više informacija o ovim opcijama potražite na kartici „Dokumentacija”.
+  debug:
+    name: Otklanjanje grešaka
+    description: >-
+      Ako je omogućeno, uključuje detaljnu evidenciju za otklanjanje grešaka za
+      mosquitto i dodatak za autentifikaciju.
+network:
+  1883/tcp: Običan MQTT
+  1884/tcp: MQTT preko WebSocket-a
+  8883/tcp: Običan MQTT sa SSL-om
+  8884/tcp: MQTT preko WebSocket-a sa SSL-om
